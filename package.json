@@ -1,0 +1,28 @@
+{
+  "name": "demoforge",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "workers/*"
+  ],
+  "scripts": {
+    "dev:web": "npm -w apps/web run dev",
+    "dev:api": "npm -w apps/api run dev",
+    "build": "npm run build --workspaces",
+    "pipeline": "tsx packages/pipeline/src/cli.ts",
+    "pipeline:dry": "tsx packages/pipeline/src/cli.ts --dry-run",
+    "pipeline:plan": "tsx packages/pipeline/src/cli.ts --skip-capture --skip-voice --skip-render",
+    "capture:vitros": "tsx packages/capture/src/vitros-demo.ts",
+    "db:migrate": "tsx packages/db/src/migrate.ts",
+    "docker:up": "docker compose -f infra/docker-compose.yml up -d postgres redis",
+    "docker:all": "docker compose -f infra/docker-compose.yml up -d",
+    "docker:down": "docker compose -f infra/docker-compose.yml down",
+    "lint": "eslint . --ext .ts,.tsx"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "@types/node": "^20.11.0"
+  }
+}

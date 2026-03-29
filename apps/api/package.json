@@ -1,0 +1,30 @@
+{
+  "name": "@demoforge/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@demoforge/capture": "*",
+    "@demoforge/db": "*",
+    "@demoforge/parser": "*",
+    "@demoforge/pipeline": "*",
+    "@demoforge/planner": "*",
+    "@demoforge/storage": "*",
+    "@fastify/cors": "^9.0.0",
+    "@fastify/multipart": "^9.4.0",
+    "@supabase/supabase-js": "^2.39.0",
+    "bullmq": "^5.1.0",
+    "fastify": "^4.26.0",
+    "ioredis": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.0"
+  }
+}

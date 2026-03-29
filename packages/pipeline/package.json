@@ -1,0 +1,27 @@
+{
+  "name": "@demoforge/pipeline",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": { ".": "./src/index.ts" },
+  "bin": {
+    "demoforge": "./src/cli.ts"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "cli": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@demoforge/parser": "*",
+    "@demoforge/capture": "*",
+    "@demoforge/planner": "*",
+    "@demoforge/renderer": "*",
+    "@demoforge/voice": "*"
+  },
+  "devDependencies": {
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.0"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@demoforge/capture",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "capture:vitros": "tsx src/vitros-demo.ts"
+  },
+  "dependencies": {
+    "playwright": "^1.42.0",
+    "@demoforge/parser": "*"
+  },
+  "devDependencies": {
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.0"
+  }
+}

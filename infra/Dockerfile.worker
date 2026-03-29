@@ -1,0 +1,30 @@
+FROM node:20-slim AS base
+
+# Playwright needs chromium
+RUN npx playwright install-deps chromium
+
+WORKDIR /app
+
+# Install deps
+COPY package.json package-lock.json* ./
+COPY workers/capture-worker/package.json workers/capture-worker/
+COPY workers/render-worker/package.json workers/render-worker/
+COPY packages/parser/package.json packages/parser/
+COPY packages/planner/package.json packages/planner/
+COPY packages/capture/package.json packages/capture/
+COPY packages/renderer/package.json packages/renderer/
+COPY packages/voice/package.json packages/voice/
+COPY packages/db/package.json packages/db/
+COPY packages/storage/package.json packages/storage/
+RUN npm install
+
+# Install Playwright browsers
+RUN npx playwright install chromium
+
+# Copy source
+COPY tsconfig.base.json ./
+COPY workers/ workers/
+COPY packages/ packages/
+
+EXPOSE 3002
+ENV NODE_ENV=production

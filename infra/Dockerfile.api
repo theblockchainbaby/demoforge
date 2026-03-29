@@ -1,0 +1,28 @@
+FROM node:20-slim AS base
+WORKDIR /app
+
+# Install deps
+COPY package.json package-lock.json* ./
+COPY apps/api/package.json apps/api/
+COPY packages/parser/package.json packages/parser/
+COPY packages/planner/package.json packages/planner/
+COPY packages/capture/package.json packages/capture/
+COPY packages/pipeline/package.json packages/pipeline/
+COPY packages/renderer/package.json packages/renderer/
+COPY packages/voice/package.json packages/voice/
+COPY packages/db/package.json packages/db/
+COPY packages/storage/package.json packages/storage/
+RUN npm install --workspace=apps/api
+
+# Copy source
+COPY tsconfig.base.json ./
+COPY apps/api/ apps/api/
+COPY packages/ packages/
+
+# Build
+RUN npm -w apps/api run build
+
+EXPOSE 3001
+ENV NODE_ENV=production
+ENV API_PORT=3001
+CMD ["node", "apps/api/dist/server.js"]
